@@ -1,0 +1,13 @@
+/* Keep brand lettering; change only header fills and decorative borders. */
+#top{border-bottom-color:var(--red-t)}
+#top .nav-item:hover>a,#top .nav-item>a.on{background:var(--red-t)}
+#top .lang{background:var(--red-t)}#top .burger{background:var(--red-t)}#top .lang button.on{background:var(--red)}
+#top .header-socials a{background:#fff0f2}#top .header-socials a:hover{background:var(--red)}
+#top .access-toolbar{background:#fff4f5;border-bottom-color:#f3bbc6}
+#top .access-controls select,#top .access-controls button{border-color:#d9a2ad}
+#top .access-controls button[aria-pressed=true],#top .access-nav a[aria-current=page]{background:var(--red);border-color:var(--red)}
+#top .access-nav a{border-color:#d9a2ad}#top .access-nav a:hover{background:var(--red-t)}#top .access-nav a[aria-current=page]:hover{background:var(--red)}
+.phead .row>div:first-child{min-width:0;flex:1}
+.phead .header-illustration{width:clamp(240px,38%,400px);flex:0 0 auto;aspect-ratio:400/330;filter:none;align-self:center}
+.phead .header-illustration img{display:block;width:100%;height:auto;object-fit:contain;clip-path:none}
+@media(max-width:640px){.phead .row{flex-direction:column;align-items:stretch;gap:16px}.phead .header-illustration{display:block;width:min(76%,280px);align-self:center}.phead .row>div:first-child{width:100%}}

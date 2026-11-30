@@ -306,6 +306,7 @@ footer .member{background:rgba(255,255,255,.14);border-radius:26px;padding:18px 
 <link rel="stylesheet" href="chatbot.css?v=20261109-1">
 <link rel="stylesheet" href="mobile.css?v=20261109-1">
 <link rel="stylesheet" href="accessibility.css?v=20261130-access-1">
+<link rel="stylesheet" href="header-art.css?v=20261130-art-1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -577,7 +578,7 @@ function renderPage(id){
  document.title=pt(id)+'｜親切 TREATS';
  return `<section class="phead ${bc}"><div class="deco float" style="right:36%;top:14%;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.25)"></div><div class="deco float fb" style="left:4%;bottom:20%;width:70px;height:70px;border-radius:22px;background:rgba(255,255,255,.2);transform:rotate(14deg)"></div>
   <div class="wrap"><div class="row"><div class="rv in"><div class="crumb"><a href="#home">${t("首頁","Home")}</a>${p.crumb==="首頁"?"":" / "+p.crumb}</div><h1>${pt(id)}</h1>${p.sub?`<p>${p.sub}</p>`:''}${sub.replace("class=\"subnav\"","class=\"subnav inhead\"")}</div>
-  <div class="shape ${p.shape}"><img class="ph" src="${IMG[p.img]}" alt=""></div></div></div>${wavesvg()}</section>
+  ${headerIllustration(id)}</div></div>${wavesvg()}</section>
   <div class="wrap">${p.blocks.map(b=>blockHtml(b,id)).join('')}<div style="height:30px"></div></div>`;
 }
 function renderArticle(id){
@@ -586,7 +587,7 @@ function renderArticle(id){
  document.title=r[1]+'｜親切 TREATS';
  const imgs=[r[2],'team','kin','cheer','comm','mid'].filter((v,k,a)=>a.indexOf(v)===k).slice(0,6);
  const prev=list[i-1],next=list[i+1];
- return `<section class="phead green"><div class="wrap"><div class="row"><div><div class="crumb"><a href="#home">首頁</a> / <a href="#p3-2">活動回顧</a></div><h1 style="font-size:clamp(28px,4vw,48px)">${idtag('p3-2-2-1')}${r[1]}</h1><p>${y}-${d}</p></div><div class="shape bean"><img class="ph" src="${IMG[r[2]]}" alt=""></div></div></div>${wavesvg()}</section>
+ return `<section class="phead green"><div class="wrap"><div class="row"><div><div class="crumb"><a href="#home">首頁</a> / <a href="#p3-2">活動回顧</a></div><h1 style="font-size:clamp(28px,4vw,48px)">${idtag('p3-2-2-1')}${r[1]}</h1><p>${y}-${d}</p></div>${headerIllustration('p3-2')}</div></div>${wavesvg()}</section>
  <div class="wrap"><section class="blk rv">${idtag('p3-2-2-2')}<h2>活動內容及照片</h2><p class="t">活動回顧文章內容（可由原網站文章填入）。點擊照片可放大。</p><div class="gal">${imgs.map((k,j)=>`<div class="shape ${['cloud','flower','squircle','pebble','bean','cloud'][j]} rv pop" data-lb="${IMG[k]}"><img class="ph" src="${IMG[k]}" alt=""></div>`).join('')}</div></section>
  <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0 40px">${prev?`<a class="btn ghost" href="#a-${y}-${prev[0]}">← ${prev[1].split('｜')[0]}</a>`:'<span></span>'}<a class="btn blue" href="#p3-2">返回活動回顧</a>${next?`<a class="btn ghost" href="#a-${y}-${next[0]}">${next[1].split('｜')[0]} →</a>`:'<span></span>'}</div></div>`;
 }
@@ -719,6 +720,7 @@ const KINDS_READY=1;addEventListener("DOMContentLoaded",()=>route(true));
 <script src="visitor-guide.js?v=20261130-2"></script>
 <script src="accessibility-messages.js?v=20261130-access-1"></script>
 <script src="accessibility.js?v=20261130-access-1"></script>
-<script src="chatbot.js?v=20261130-1"></script>
+<script src="header-illustrations.js?v=20261130-art-1"></script>
+<script src="chatbot.js?v=20261130-chat-2"></script>
 </body>
 </html>
