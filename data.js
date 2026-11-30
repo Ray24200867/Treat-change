@@ -16,8 +16,8 @@ KINDS.docs2=b=>b.groups.map((d,i)=>`<div class="acc ${i<2?'open':''} rv"><span c
 KINDS.donate2=b=>`<div class="donate" id="dn"><span class="tag id">/ p10-3</span><div class="seg"><button class="on" data-m="once">單次捐款</button><button data-m="month">月捐計劃（共融有您）</button></div>
  <div><b>選擇金額（港幣）</b><div class="amt" style="margin-top:10px">${[300,500,1200,2000].map((x,i)=>`<button class="${i==1?'on':''}" data-a="${x}">$${x}</button>`).join('')}<button data-a="0">自訂</button></div><input id="custom" type="number" min="1" placeholder="輸入金額" style="display:none;margin-top:12px;padding:12px 18px;border-radius:18px;border:3px solid #fff;width:200px;font:inherit"></div>
  <div class="meter"><i id="mt"></i></div><p id="dtxt" style="font-weight:700;color:var(--blue)"></p>
- <p style="font-size:14px;color:var(--grey)">網上捐款以 PayPal 完成，資料以加密方式傳送。需閱讀並同意捐款細則及個人資料收集聲明。收據及資訊會以電郵寄出。</p>
- <button class="btn" id="dgo" style="justify-self:start">♥ 前往捐款</button></div>`;
+ <p style="font-size:14px;color:var(--grey)">付款示範：此處不會連接 PayPal、不會扣款或發出收據。正式捐款請到親切官方網站或致電 3427 2024 確認。</p>
+ <button class="btn" id="dgo" style="justify-self:start">♥ 預覽捐款（示範）</button></div>`;
 
 /* ---------- reviews: all article titles from the old site ---------- */
 if(window.REVIEWS_RAW){

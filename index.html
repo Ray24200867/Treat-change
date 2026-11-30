@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="了解親切 TREATS 的共融教育、特殊教育需要（SEN）相關參與資訊、親子資源、義工及學校團體活動。">
+<link rel="stylesheet" href="visitor-guide.css?v=20261130-1">
 <title>親切 TREATS｜為每位兒童建立一個共融社會</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Huninn&family=Chiron+GoRound+TC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -324,7 +326,7 @@ footer .member{background:rgba(255,255,255,.14);border-radius:26px;padding:18px 
 <div class="lb" id="lb"><img alt=""></div>
 
 <script src="en.js?v=20261109-complete"></script>
-<script src="en-complete.js?v=20261109-complete"></script>
+<script src="en-complete.js?v=20261130-1"></script>
 <script>
 /* ============ data ============ */
 const IMG={sail:'img/dinghy-race.jpg',team:'img/sailing-team.jpg',kin:'img/kinball-training.jpg',mid:'img/midautumn-market.jpg',sport:'img/sport-play-out.jpg',mkt:'img/startup-market.jpg',talk:'img/communication.jpg',cheer:'img/encouragement.jpg',comm:'img/contact-community.jpg',game:'img/game-activity.jpg'};
@@ -495,7 +497,7 @@ function renderHome(){
   <h1><span>${t('為每位兒童','Creating an')}</span><br><span>${t('建立一個','inclusive')}</span> <span>${t('共融社會','society')}</span></h1>
   <p class="sub" style="${LANG==='zh'?'display:none':''}">${t('','for all children')}</p>
   ${collage}
-  <div class="cta"><a class="btn" href="#p3-1">${t('看看最新招募','See what\'s on')} →</a></div></div></section>
+  <div class="cta"><a class="btn" href="#p3-1">${t('查看活動及參加資料','Explore activities')} →</a></div></div></section>
   <div class="marq"><div>${[...mq,...mq,...mq,...mq].map(x=>`<span>★ ${x}</span>`).join('')}</div></div>
   <section class="sec home-inclusion"><div class="wrap">${idtag('p1-1')}<span class="h2 rv">${t('什麼是<em>共融</em>？','What is <em>inclusion</em>?')}</span><i class="squig"></i>
    <div class="intro"><div class="rv l"><div class="photo pebble"><img class="ph" src="${IMG.cheer}" alt=""></div></div>
@@ -505,15 +507,15 @@ function renderHome(){
    <a class="btn blue" href="#p2-4">${t('了解更多','Learn more')} →</a></div></div>
    <div class="stats">${[[45,t('週年（2026）','years (2026)')],[158500,t('名兒童及青少年每年受惠','children and youth reached each year')],[80,t('名兒童／每日約 $7（月捐 $200）','children for about $7 a day')],[10,t('個潛能獎學金名額／年','scholarships a year')]].map(s=>`<div class="stat rv pop"><b data-count="${s[0]}">0</b><span>${s[1]}</span></div>`).join('')}</div></div></section>
   <section class="sec home-roles"><div class="wrap">${idtag('p1-2')}<div class="role-title"><span class="h2 rv">${t('你想做<em>甚麼</em>？','What would you like to <em>do</em>?')}</span><i class="squig"></i></div>
-   <div class="roles">${ROLES.map((r,i)=>`<button class="role rv pop" data-i="${i}" style="transition-delay:${i*70}ms"><span class="tag id" style="background:#fff3">${r[0]}</span><h3>${r[1]}</h3><p>${r[2]}</p><span class="go">→</span></button>`).join('')}</div>
+   <div class="roles">${ROLES.map((r,i)=>`<button class="role rv pop" aria-expanded="false" aria-controls="rp" data-i="${i}" style="transition-delay:${i*70}ms"><span class="tag id" style="background:#fff3">${r[0]}</span><h3>${r[1]}</h3><p>${r[2]}</p><span class="go">→</span></button>`).join('')}</div>
    <div class="rolepanel" id="rp"><div class="in"></div></div></div></section>
-  <section class="sec"><div class="wrap">${idtag('p1-3')}<span class="h2 rv">${t('最新<em>招募</em>','Now <em>recruiting</em>')}</span><i class="squig"></i>
+  <section class="sec"><div class="wrap">${idtag('p1-3')}<span class="h2 rv">${t('活動與<em>參加資訊</em>','Activities and <em>participation</em>')}</span><i class="squig"></i>
    <div class="grid g3">${PAGES['p3-1'].blocks[0].items.slice(0,3).map(cardHtml).join('')}</div>
    <div style="text-align:center;margin-top:34px"><a class="btn green" href="#p3-1">${t('查看全部最新活動及活動回顧','See all activities and reviews')} →</a></div></div></section>`;
 }
 function cardHtml(c,i=0){
  const dest=c.to?`href="#${c.to}"`:`href="#p9"`;
- return `<a class="card rv" ${dest} data-cat="${c.cat||''}" style="transition-delay:${(i%3)*80}ms"><div class="im"><img src="${IMG[c.img]||c.img}" alt=""></div><div class="bd"><span class="dt">${c.d}</span><h3>${c.t}</h3><p>${c.p}</p><span class="more">${c.go}</span></div></a>`;
+ return `<a class="card rv" ${dest} data-cat="${c.cat||''}" style="transition-delay:${(i%3)*80}ms"><div class="im"><img src="${IMG[c.img]||c.img}" alt=""></div><div class="bd"><span class="dt">${c.d}</span><h3>${c.t}</h3><p>${c.p}</p>${c.participation?`<p class="card-participation">${t('對象：','Audience: ')}${t(...c.participation.audience)}<br>${t(...c.participation.method)}</p>`:''}<span class="more">${c.go}</span></div></a>`;
 }
 function realMap(address,label=address){
  const query=encodeURIComponent(address),safe=esc(label);
@@ -548,8 +550,9 @@ function blockHtml(b,pg){
    <div class="tabpane" data-pane="1">${idtag('p6-1-2')}<div class="fcard"><h3>親切共融領袖獎學金 2026</h3><p>計劃介紹與申請對象（內容待填）。</p></div><h3 style="margin:26px 0 12px;color:var(--blue)">申請指引及表格 ${idtag('p6-1-2-2')}</h3><div class="list">${['申請指引','申請表格'].map(x=>`<div class="it"><b>${x}<span class="pdf">PDF</span></b><span class="ar">↓</span></div>`).join('')}</div></div>`;break;
  case 'docs': o+=DOCS.map((d,i)=>`<div class="acc ${i<2?'open':''} rv">${idtag(d[0])}<button>${d[1]}<i>+</i></button><div class="ab"><div class="list" style="box-shadow:none">${d[2].map(r=>`<div class="it"><span><b>${r[0]}</b>${r[1]?`<small>${r[1]}</small>`:''}</span><span class="ar">↓</span></div>`).join('')}</div></div></div>`).join('');break;
  case 'contact': o+=`<h2 style="font-family:var(--disp);font-weight:400;color:var(--blue);font-size:32px;margin-bottom:14px">查詢表格</h2><div class="grid g2" style="align-items:start"><div>${idtag('p9-2')}
-   <form class="form" id="cf" novalidate><label>姓名<input name="n" placeholder="你的名字"><span class="err"></span></label><label>電郵<input name="e" type="email" placeholder="name@example.com"><span class="err"></span></label><label>電話（可選填）<input name="p"></label><label>查詢內容<textarea name="m" rows="4"></textarea><span class="err"></span></label><label>人機驗證：4 + 1 = ?<input name="c" inputmode="numeric" placeholder="?"><span class="err"></span></label><button class="btn" type="submit">提交查詢 →</button></form>
-   <div class="thanks" id="ty"><div class="big">謝謝你！</div><p>我們已收到你的查詢，負責同事會盡快聯絡。</p></div></div>
+   <p class="visitor-note" id="contact-demo-note">${t('示範表格：只供展示查詢流程，資料不會寄出或儲存。正式查詢請致電 2889 1332 或電郵 treats@treats.org.hk。','Demo form: demonstrates the enquiry process only. Details are not sent or stored. For an actual enquiry, call 2889 1332 or email treats@treats.org.hk.')}</p>
+   <form class="form" id="cf" novalidate aria-describedby="contact-demo-note"><label>${t('姓名','Name')}<input name="n" autocomplete="name" placeholder="${t('你的名字','Your name')}" aria-describedby="contact-name-error"><span class="err" id="contact-name-error"></span></label><label>${t('電郵','Email')}<input name="e" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="contact-email-error"><span class="err" id="contact-email-error"></span></label><label>${t('電話（可選填）','Phone (optional)')}<input name="p" type="tel" autocomplete="tel"></label><label>${t('查詢內容','Message')}<textarea name="m" rows="5" aria-describedby="contact-message-error"></textarea><span class="err" id="contact-message-error"></span></label><button class="btn" type="submit">${t('預覽查詢（示範）','Preview enquiry (demo)')} →</button></form>
+   <div class="thanks" id="ty" role="status"><div class="big">${t('示範完成，未有發送查詢','Demo complete — enquiry not sent')}</div><p>${t('如需正式聯絡，請致電或自行發送電郵。','To contact TREATS, please call or send an email yourself.')}</p><p><a href="tel:+85228891332">2889 1332</a> · <a href="mailto:treats@treats.org.hk">treats@treats.org.hk</a></p><button class="btn small blue" type="button" id="edit-enquiry">${t('繼續編輯','Continue editing')}</button></div></div>
    <div>${idtag('p9-1')}<div class="fcard" style="margin-bottom:20px"><h3>${idtag('p9-4-1')}電話及電郵</h3><p>電話：2889 1332\n電郵：treats@treats.org.hk</p></div><div class="fcard" style="margin-bottom:20px"><h3>${idtag('p9-4-2')}月捐計劃專線</h3><p>電話：3427 2024（「共融有您」月捐計劃專線）</p></div><div class="fcard"><h3>${idtag('p9-4-3')}傳真</h3><p>2898 3385</p></div></div></div>
    <section class="blk" style="padding-top:44px">${idtag('p9-3')}<h2>地址及地圖</h2><p class="t">香港柴灣樂民道 3 號 F 座 19 樓 A 室</p>${realMap('香港柴灣樂民道3號F座','親切辦事處')}</section>`;break;
  case 'donate': o+=`<div class="donate" id="dn">${idtag('p10-2')}<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="seg"><button class="on" data-m="once">單次捐款</button><button data-m="month">月捐計劃</button></div><span class="tag id" style="margin:0">/ p10-3</span></div>
@@ -596,27 +599,37 @@ function setLang(l){LANG=l;localStorage.setItem('lang',l);route(true)}
 
 /* ============ router & behaviours ============ */
 let CUR=null;
+let enquiryContext=null;
+function enquiryMessage(ctx,lang){return lang==='en'?`I would like to ask how to take part in ${ctx.en}. Please confirm eligibility, individual or group application arrangements, dates, venue, fees and availability.`:`我想查詢：${ctx.zh}的參加方法。請確認參加資格、個人或團體申請安排、日期、地點、費用及名額。`;}
+let contactDraft=null;
+const donationState={amount:500,mode:'once',custom:false};
 let registrationOrigin=null;
 let registrationRestore=null;
 document.addEventListener('click',event=>{
  const link=event.target.closest('a');
  if(!link||link.closest('#treats-guide')||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
  const label=link.querySelector('.more')?.textContent||link.textContent;
- if(!/報名|Register|Apply/i.test(label))return;
+ if(!/報名|Register|Apply|查詢參加方法|Ask how to take part/i.test(label)&&!link.dataset.enquiry)return;
+ if(link.dataset.enquiry){enquiryContext={zh:link.dataset.enquiry,en:link.dataset.enquiryEn||link.dataset.enquiry,from:link.dataset.origin||CUR||'home'};contactDraft=null;}
  const href=link.getAttribute('href');if(!href)return;
  const external=/^(https?:|#https?:)/.test(href);
- registrationOrigin={page:CUR||'home',target:external?'activity-registration':href.replace(/^#/,''),scroll:window.scrollY,title:link.querySelector('h3')?.textContent||document.querySelector('#app h1')?.textContent||'',url:external?href.replace(/^#/,''):null};
+ registrationOrigin={page:CUR||'home',target:external?'activity-registration':href.replace(/^#/,''),scroll:window.scrollY,title:link.dataset.enquiry||(link.querySelector('h3')?.textContent||document.querySelector('#app h1')?.textContent||''),url:external?href.replace(/^#/,''):null};
  sessionStorage.setItem('activityRegistrationOrigin',JSON.stringify(registrationOrigin));
  if(external){event.preventDefault();location.hash='activity-registration';}
 },true);
 try{registrationOrigin=JSON.parse(sessionStorage.getItem('activityRegistrationOrigin')||'null');}catch{}
 
-function route(force){document.body.classList.toggle("en",LANG==="en");
+function route(force){
+ const oldContact=document.getElementById('cf');
+ if(oldContact&&CUR==='p9')contactDraft=Object.fromEntries(['n','e','p','m'].map(k=>[k,oldContact.elements[k].value]));
+ document.documentElement.lang=LANG==='en'?'en':'zh-Hant';
+ document.body.classList.toggle("en",LANG==="en");
  let id=location.hash.slice(1)||'home'; if(id==='p11'){id='en'} if(id==='p1'||id==='p0')id='home';
  if(id==='p2'||id==='p3'||id==='p4'||id==='p5'||id==='p6')id=id+'-1';
  const app=$('#app'); if(!force&&id===CUR)return;
  const go=()=>{
   CUR=id;
+  document.title=(PAGES[id]?pt(id):t('為每位兒童建立一個共融社會','Creating an inclusive society for all children'))+' | TREATS';
   let html='',navId=id;
   if(id==='home')html=renderHome();
   else if(id==='en'||(id==='home'&&LANG==='en'&&false))html=renderEN();
@@ -648,7 +661,7 @@ function bind(){
  $$('.rv.in').forEach(el=>$$('[data-count]',el).forEach(count));
  $$('[data-count]').forEach(el=>{const p=el.closest('.rv');if(!p||p.classList.contains('in'))count(el)});
  // roles
- $$('.role').forEach(b=>b.onclick=()=>{const r=ROLES[+b.dataset.i];$$('.role').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const p=$('#rp');p.classList.remove('open');setTimeout(()=>{$('.in',p).innerHTML=`<h4>${r[1]}</h4><div class="links">${r[3].map(l=>`<a class="btn small blue" href="#${l[1]}">${l[0]} →</a>`).join('')}</div>`;trDom(p);p.classList.add('open');p.scrollIntoView({behavior:'smooth',block:'nearest'})},180)});
+ $$('.role').forEach(b=>b.onclick=()=>{const r=ROLES[+b.dataset.i];$$('.role').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-expanded','false')});b.classList.add('sel');b.setAttribute('aria-expanded','true');const p=$('#rp');p.classList.remove('open');setTimeout(()=>{$('.in',p).innerHTML=`<h4>${r[1]}</h4>${+b.dataset.i===0?`<p class="visitor-note">${t('部分服務由學校或機構統一安排。家長可以先查看活動資料，再向親切或孩子的學校／社工查詢參加方法。','Some services are arranged through schools or organisations. Explore the activities, then ask TREATS or your child’s school or social worker how to take part.')}</p>`:''}<div class="links">${r[3].map(l=>`<a class="btn small blue" href="#${l[1]}">${l[0]} →</a>`).join('')}</div>`;trDom(p);p.classList.add('open');p.scrollIntoView({behavior:'smooth',block:'nearest'})},180)});
  // tabs
  $$('.tabs').forEach(tb=>$$('button',tb).forEach(b=>b.onclick=()=>{const sec=tb.parentElement;$$('button',tb).forEach(x=>x.classList.toggle('on',x===b));$$('.tabpane',sec).forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.tab))}));
  // accordion
@@ -658,14 +671,31 @@ function bind(){
  // lightbox
  $$('[data-lb]').forEach(el=>el.onclick=()=>{$('#lb img').src=el.dataset.lb;$('#lb').classList.add('show')});
  // contact form
- const cf=$('#cf');if(cf)cf.onsubmit=e=>{e.preventDefault();let ok=true;[['n','請填寫姓名'],['e','請填寫有效電郵'],['m','請填寫查詢內容'],['c','請回答人機驗證（4 + 1）']].forEach(([k,m])=>{const f=cf.elements[k],er=f.parentElement.querySelector('.err');const bad=!f.value.trim()||(k==='e'&&!/^\S+@\S+\.\S+$/.test(f.value))||(k==='c'&&f.value.trim()!=='5');f.classList.remove('bad');er.textContent='';if(bad){ok=false;void f.offsetWidth;f.classList.add('bad');er.textContent=LANG==='en'?trs(m):m}});if(ok){cf.style.display='none';$('#ty').classList.add('show');burst(innerWidth/2,innerHeight/2,40)}};
- // donate
- const dn=$('#dn');if(dn){let amt=200,mode='once';const upd=()=>{$('#mt').style.width=Math.min(100,amt/10)+'%';$('#dtxt').textContent=LANG==='en'?`${mode==='once'?'One-time gift':'Monthly gift'} HK$${amt||0} thank you for supporting inclusion!`:`${mode==='once'?'單次捐款':'每月捐款'} HK$${amt||0}　謝謝你支持共融活動！`};
-  $$('.seg button',dn).forEach(b=>b.onclick=()=>{$$('.seg button',dn).forEach(x=>x.classList.toggle('on',x===b));mode=b.dataset.m;upd()});
-  $$('.amt button',dn).forEach(b=>b.onclick=()=>{$$('.amt button',dn).forEach(x=>x.classList.toggle('on',x===b));const c=$('#custom');if(b.dataset.a==='0'){c.style.display='block';c.focus();amt=+c.value||0}else{c.style.display='none';amt=+b.dataset.a}upd()});
-  $('#custom').oninput=e=>{amt=+e.target.value||0;upd()};
-  $$('.pay button',dn).forEach(b=>b.onclick=()=>$$('.pay button',dn).forEach(x=>x.classList.toggle('on',x===b)));
-  $('#dgo').onclick=e=>{burst(e.clientX,e.clientY,36);$('#dtxt').textContent=LANG==='en'?'💗 Thank you! (Prototype only, no payment connected)':'💗 謝謝你！（原型示意，未連接付款系統）'};setTimeout(upd,100)}
+ const cf=$('#cf');if(cf){
+  if(contactDraft&&enquiryContext&&['en','zh'].some(l=>contactDraft.m===enquiryMessage(enquiryContext,l)))contactDraft.m=enquiryMessage(enquiryContext,LANG);
+  if(contactDraft)Object.entries(contactDraft).forEach(([k,v])=>{if(cf.elements[k])cf.elements[k].value=v});
+  else if(enquiryContext)cf.elements.m.value=enquiryMessage(enquiryContext,LANG);
+  cf.onsubmit=e=>{e.preventDefault();let ok=true;[['n',t('請填寫姓名','Please enter your name')],['e',t('請填寫有效電郵','Please enter a valid email')],['m',t('請填寫查詢內容','Please enter your message')]].forEach(([k,m])=>{const f=cf.elements[k],er=f.parentElement.querySelector('.err');const bad=!f.value.trim()||(k==='e'&&!/^\S+@\S+\.\S+$/.test(f.value));f.classList.toggle('bad',bad);f.setAttribute('aria-invalid',String(bad));er.textContent=bad?m:'';if(bad)ok=false});if(ok){cf.style.display='none';$('#ty').classList.add('show');$('#ty').setAttribute('tabindex','-1');$('#ty').focus()}else cf.querySelector('.bad').focus()};
+  $('#edit-enquiry').onclick=()=>{cf.style.display='';$('#ty').classList.remove('show');cf.elements.m.focus()};
+ }
+ // Donation choices survive interface switches; this prototype never takes payment.
+ const dn=$('#dn');if(dn){
+  const state=donationState,c=$('#custom'),out=$('#dtxt'),go=$('#dgo');
+  out.setAttribute('role','status');out.setAttribute('aria-live','polite');
+  c.min='1';c.step='0.01';c.setAttribute('aria-label',t('自訂捐款金額（港幣）','Custom donation amount (HKD)'));
+  c.style.display=state.custom?'block':'none';if(state.custom)c.value=state.amount||'';
+  const upd=()=>{const valid=Number.isFinite(state.amount)&&state.amount>=1&&Number.isInteger(Math.round(state.amount*100))&&Math.abs(state.amount*100-Math.round(state.amount*100))<0.0001;
+   $$('.seg button',dn).forEach(b=>{const on=b.dataset.m===state.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+   $$('.amt button',dn).forEach(b=>{const on=state.custom?b.dataset.a==='0':Number(b.dataset.a)===state.amount;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+   $('#mt').style.width=valid?Math.min(100,state.amount/10)+'%':'0%';
+   out.textContent=valid?(LANG==='en'?`${state.mode==='once'?'One-time':'Monthly'} donation: HK$${state.amount.toLocaleString('en-HK',{maximumFractionDigits:2})} (demo — no payment)`:`${state.mode==='once'?'單次':'每月'}捐款：HK$${state.amount.toLocaleString('en-HK',{maximumFractionDigits:2})}（示範，不會付款）`):t('請輸入不少於 HK$1 的有效金額，最多兩位小數。','Enter a valid amount of at least HK$1, with up to two decimal places.');
+   go.disabled=!valid;c.setAttribute('aria-invalid',String(state.custom&&!valid));
+  };
+  $$('.seg button',dn).forEach(b=>b.onclick=()=>{state.mode=b.dataset.m;upd()});
+  $$('.amt button',dn).forEach(b=>b.onclick=()=>{state.custom=b.dataset.a==='0';c.style.display=state.custom?'block':'none';if(state.custom){state.amount=Number(c.value)||0;c.focus()}else state.amount=Number(b.dataset.a);upd()});
+  c.oninput=()=>{state.amount=Number(c.value);upd()};
+  go.onclick=()=>{out.textContent=LANG==='en'?`Demo complete: ${state.mode==='once'?'one-time':'monthly'} donation HK$${state.amount.toLocaleString('en-HK',{maximumFractionDigits:2})}. No payment was made.`:`示範完成：${state.mode==='once'?'單次':'每月'}捐款 HK$${state.amount.toLocaleString('en-HK',{maximumFractionDigits:2})}，未有付款。`};upd();
+ }
  // parallax
  const col=$('.collage');if(col){col.parentElement.onmousemove=e=>{const r=col.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;$$('[data-depth]',col).forEach(el=>el.style.transform=`translate(${x*+el.dataset.depth*2}px,${y*+el.dataset.depth*2}px)`)}}
  // ripples / confetti on buttons
@@ -680,7 +710,8 @@ addEventListener('hashchange',()=>route());
 const KINDS_READY=1;addEventListener("DOMContentLoaded",()=>route(true));
 </script>
 <script src="reviews.js?v=5"></script>
-<script src="data.js?v=20261109-layout-refinements"></script>
-<script src="chatbot.js?v=20261109-1"></script>
+<script src="data.js?v=20261130-1"></script>
+<script src="visitor-guide.js?v=20261130-1"></script>
+<script src="chatbot.js?v=20261130-1"></script>
 </body>
 </html>

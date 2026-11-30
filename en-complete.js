@@ -913,3 +913,47 @@ Object.assign(EN,{
   "親切辦事處": "TREATS Office",
   "親切 TREATS": "TREATS"
 });
+
+
+/* Reviewed visitor-facing copy. Official workshop name: TREATS Annual Report 2023–24. */
+Object.assign(EN,{
+  "親親融融兒童故事坊": "“Storytelling for Kiddies” Workshop",
+  "低班至高班": "Kindergarten K2–K3",
+  "Parent Workshop": "Parent workshop",
+  "親子共融教育：「親親‧融融」家長坊": "Parent-child inclusive education: Parent Workshops",
+  "「親親‧融融」家長坊": "Parent Workshops",
+  "家長坊以共融教育為核心，相信家長是子女的第一位及最重要的老師。活動透過短講、角色扮演、討論和體驗遊戲，讓家長反思過往的育兒經驗，學習以身作則，培育善於溝通、勇於創新，並懂得接納、尊重及關愛他人的孩子。": "These workshops focus on inclusive education and recognise parents as their children’s first and most important teachers. Short talks, role play, discussion and experiential games help parents reflect on their experiences, lead by example and nurture children who communicate well, think creatively and respect and care for others.",
+  "品格培育系列": "Character development",
+  "塑造關愛孩子、教出好情緒、向自我中心說再見": "Raising caring children, supporting emotional development and helping children consider others",
+  "親子溝通系列": "Parent-child communication",
+  "讚賞有法、怎麼聽，如何說？": "Giving meaningful praise, listening and communicating with children",
+  "親子遊戲系列": "Parent-child play",
+  "主題系列": "Workshop themes",
+  "活動資料": "Programme details",
+  "家長感想": "Parents’ feedback",
+  "幼稚園及小學家長": "Parents of kindergarten and primary school children",
+  "學校、中心或網上形式": "At a school, centre or online",
+  "每節 60 分鐘": "60 minutes per session",
+  "每節 $800": "HK$800 per session",
+  "每班最多 30 人": "Up to 30 participants per class",
+  "共五個主題": "Five themes",
+  "（由 2023 年 6 月 1 日起生效）": "(effective from 1 June 2023)",
+  "學校及團體網上報名": "Online application for schools and groups",
+  "月捐計劃（共融有您）": "Monthly Giving Programme",
+  "月捐計劃「共融有您」：每月金額與服務成效": "Monthly Giving Programme: amounts and impact",
+  "電話：3427 2024（「共融有您」月捐計劃專線）": "Tel: 3427 2024 (Monthly Giving Programme hotline)",
+  "付款示範：此處不會連接 PayPal、不會扣款或發出收據。正式捐款請到親切官方網站或致電 3427 2024 確認。": "Payment demo: no PayPal connection, charge or receipt. For an actual donation, visit the official TREATS website or call 3427 2024 to confirm arrangements.",
+  "預覽捐款（示範）": "Preview donation (demo)",
+  "幼稚園": "Kindergarten",
+  "小學（小一至小六）": "Primary school (P1–P6)",
+  "中學（中一至中六）": "Secondary school (S1–S6)",
+  "共融教育講座": "Inclusive education talks",
+  "共融體驗學習坊": "Experiential inclusion workshops",
+  "共融體驗之旅": "Inclusion discovery activities",
+  "每節 2 小時。": "Two hours per session.",
+  "網上報名表格適用於學校及團體。個別家長如想為孩子報名或了解詳情，請致電 2889 1332 或電郵 treats@treats.org.hk。": "The online application form is for schools and groups. Individual parents should call 2889 1332 or email treats@treats.org.hk to ask how their child can take part.",
+  "「平等參與」、「開懷接納」和「學習欣賞」——所有收費自 2023 年 6 月 1 日起生效。網上報名表格適用於學校及團體，個別家長請致電 2889 1332。": "Equal participation, acceptance and appreciation. Listed fees took effect on 1 June 2023. The online application form is for schools and groups; individual parents should call 2889 1332 to enquire.",
+  "可以。捐款港幣 $100 或以上，憑收據可扣減稅款。": "Donations of HK$100 or more may be claimed for tax deduction with an official receipt.",
+  "查詢表格": "Enquiry form",
+  "部分服務由學校或機構統一安排。家長可以先查看活動資料，再向親切或孩子的學校／社工查詢參加方法。": "Some services are arranged through schools or organisations. Explore the activities, then ask TREATS or your child’s school or social worker how to take part."
+});
