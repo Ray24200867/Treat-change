@@ -62,7 +62,7 @@ const SiteAccess=(()=>{
  }
  function languagePicker(){
   const chip=language==='zh'||language==='en'?`<span class="language-chip ${language==='zh'?'selected':''}">中文</span><span class="language-chip ${language==='en'?'selected':''}">English</span>`:`<span class="language-chip selected" lang="${language}">${names[language]}</span><span class="language-chip">${text('language')}</span>`;
-  return `<details class="language-picker"><summary id="language-trigger" aria-label="${text('language')}: ${names[language]}">${chip}<span aria-hidden="true" class="language-chevron">⌄</span></summary><div class="language-options" role="group" aria-label="${text('language')}">${codes.map(code=>`<button type="button" data-language="${code}" lang="${code==='zh'?'zh-Hant':code}" dir="${code==='ur'?'rtl':'ltr'}" aria-pressed="${code===language}">${names[code]}${code===language?'<span aria-hidden="true">✓</span>':''}</button>`).join('')}</div></details>`;
+  return `<details class="language-picker" dir="ltr"><summary id="language-trigger" aria-label="${text('language')}: ${names[language]}">${chip}<span aria-hidden="true" class="language-chevron">⌄</span></summary><div class="language-options" role="group" aria-label="${text('language')}">${codes.map(code=>`<button type="button" data-language="${code}" lang="${code==='zh'?'zh-Hant':code}" dir="${code==='ur'?'rtl':'ltr'}" aria-pressed="${code===language}">${names[code]}${code===language?'<span aria-hidden="true">✓</span>':''}</button>`).join('')}</div></details>`;
  }
  function toolbar(){
   return `<div class="access-toolbar"><a class="access-skip" href="#app">${text('skip')}</a><div class="access-controls"><button type="button" id="easy-read-toggle" aria-pressed="${easy}">${text('easy')}</button><button type="button" id="large-text-toggle" aria-pressed="${large}">${text(large?'normal':'large')}</button></div></div>`;
@@ -75,7 +75,7 @@ const SiteAccess=(()=>{
  }
  const navItems=[['home','home'],['parents','parents'],['activities','p3-1'],['youth','p4-3'],['volunteer','p5-2'],['resources','find-resources'],['contact','p9']];
  function header(current){
-  document.getElementById('top').innerHTML=toolbar()+`<div class="access-brand wrap"><a href="#home"><img src="img/Treats-40-logo_web-04.png" alt="TREATS" width="44" height="44"><strong>TREATS</strong></a><span>${text(easy?'easy':'summary')}</span>${languagePicker()}</div><nav class="access-nav wrap" aria-label="${text('menu')}">${navItems.map(([label,id])=>`<a href="#${id}" ${id===current?'aria-current="page"':''}>${text(label)}</a>`).join('')}</nav>`;
+  document.getElementById('top').innerHTML=toolbar()+`<div class="wrap"><div class="bar"><div class="logo">${logoMark}<span>親切<small>TREATS</small></span></div><div class="tools">${languagePicker()}<div class="header-socials">${socialIcons()}</div></div></div></div><div class="access-summary-navigation wrap"><span class="access-mode-badge">${text(easy?'easy':'summary')}</span><nav class="access-nav" aria-label="${text('menu')}">${navItems.map(([label,id])=>`<a href="#${id}" ${id===current?'aria-current="page"':''}>${text(label)}</a>`).join('')}</nav></div>`;
   bindControls();
  }
  function footer(){
