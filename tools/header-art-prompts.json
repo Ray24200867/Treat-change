@@ -1,0 +1,157 @@
+{
+  "tool": "Built-in image_gen",
+  "date": "2026-11-30",
+  "style": "Create a finished website header illustration for Hong Kong inclusion charity TREATS. Match the attached reference style closely: charming hand-drawn editorial cartoon, slightly irregular dark charcoal outlines, flat warm natural skin tones, smiling expressive faces, white clothing, bright red #E4002B green #3FA535 and blue #00508C accents. Real visible human faces, NOT puzzle pieces for heads. Diverse Hong Kong and South Asian people with age-appropriate proportions. Minimal sparse detail, no gradients, no lettering, no text or watermark. Landscape 4:3 canvas, centered complete scene, generous breathing space around all edges, transparent background. This is a decorative asset to place on a saturated blue/red website header. Reference is style guidance, vary faces and poses naturally. Scene: ",
+  "scenes": [
+    {
+      "name": "welcome",
+      "scene": "Two young people, a girl wearing a white hijab and a curly-haired boy, painting together at a table; welcome and inclusion.",
+      "file": "img/headers/people/welcome.webp"
+    },
+    {
+      "name": "governance",
+      "scene": "Three diverse adult staff at a round table discussing a plan together. A woman in a white hijab, an East Asian man with glasses and a woman with a short bob. Papers and red green blue pencils, friendly teamwork, full readable faces.",
+      "file": "img/headers/people/governance.webp"
+    },
+    {
+      "name": "finance",
+      "scene": "Two adult colleagues reviewing a simple unlabelled report, one pointing to coloured bar chart on a paper and another using a calculator. Honest friendly accountability, all faces visible.",
+      "file": "img/headers/people/finance.webp"
+    },
+    {
+      "name": "inclusion",
+      "scene": "Three smiling children playing a cooperative tabletop shape game together: an East Asian girl, a curly-haired brown-skinned boy, and a girl wearing a white hijab. Include a child who uses a wheelchair naturally at the same table, equal participation.",
+      "file": "img/headers/people/inclusion.webp"
+    },
+    {
+      "name": "activities",
+      "scene": "Three diverse young people cheerfully preparing an activity together at a table with a small calendar sheet, a red ball and green blue art supplies.",
+      "file": "img/headers/people/activities.webp"
+    },
+    {
+      "name": "reviews",
+      "scene": "Two cheerful teenage participants and an adult facilitator looking at a small photo album of their shared activity. Clear smiling faces and casual friendly interaction. Do not use any readable words.",
+      "file": "img/headers/people/reviews.webp"
+    },
+    {
+      "name": "education",
+      "scene": "A friendly East Asian female teacher and two children, one South Asian boy and one East Asian girl, learning with colourful shape blocks and an open book at a table. All smiling faces visible.",
+      "file": "img/headers/people/education.webp"
+    },
+    {
+      "name": "experiences",
+      "scene": "Three diverse young people enjoying an outdoor cooperative activity, one rolling a red ball to another and a wheelchair user joining at the same level. Simple green shrubs and a small blue path, minimal scenery.",
+      "file": "img/headers/people/experiences.webp"
+    },
+    {
+      "name": "youth",
+      "scene": "Three diverse teenagers collaborating around a shared idea sketch, exchanging friendly gestures, one wearing a hijab, one curly-haired boy, one East Asian young person. Red green blue sticky notes, no writing.",
+      "file": "img/headers/people/youth.webp"
+    },
+    {
+      "name": "training",
+      "scene": "An adult facilitator explaining a simple red green blue shape diagram on a small board to two seated adult participants. Natural visible smiling faces. Inclusive professional workshop, minimal scene.",
+      "file": "img/headers/people/training.webp"
+    },
+    {
+      "name": "partners",
+      "scene": "Two adult community partners smiling and shaking hands across a table, accompanied by a third colleague. East Asian and South Asian people, a simple shared project paper with three coloured shapes, no words.",
+      "file": "img/headers/people/partners.webp"
+    },
+    {
+      "name": "volunteer",
+      "scene": "Two diverse young volunteers helping a child arrange colourful art materials at a table, warm friendly faces, white shirts, small red green blue accents.",
+      "file": "img/headers/people/volunteer.webp"
+    },
+    {
+      "name": "scholarships",
+      "scene": "A smiling teenage student receiving a small unlettered certificate from a friendly adult mentor, another student applauds. Diverse East Asian and South Asian people. A small open book with red green blue ribbon, visible faces.",
+      "file": "img/headers/people/scholarships.webp"
+    },
+    {
+      "name": "potential",
+      "scene": "An adult mentor encouraging two smiling diverse children building a tall colourful tower together with red green blue blocks on a table. Theme discovering potential and growth, visible faces.",
+      "file": "img/headers/people/potential.webp"
+    },
+    {
+      "name": "leader",
+      "scene": "A confident smiling teenage girl leading a small team of two peers in planning a shared community activity. One seated wheelchair user peer and a curly-haired boy participate equally. A simple map with coloured dots, all faces visible.",
+      "file": "img/headers/people/leader.webp"
+    },
+    {
+      "name": "park",
+      "scene": "A diverse family with two children enjoying an inclusive green park, one child in a wheelchair beside another child holding a red ball, a parent walking with them. A small leafy tree and blue curving path, minimal background.",
+      "file": "img/headers/people/park.webp"
+    },
+    {
+      "name": "research",
+      "scene": "Two friendly adult researchers listening to a parent and a young person at a table, one writing in a notebook, simple small red green blue chart sheet. All faces visible, welcoming respectful discussion.",
+      "file": "img/headers/people/research.webp"
+    },
+    {
+      "name": "homeplay",
+      "scene": "An East Asian parent and a child wearing a white hijab with another child, smiling and playing with red green blue building blocks together on a low table. Warm playful home learning scene, natural expressions.",
+      "file": "img/headers/people/homeplay.webp"
+    },
+    {
+      "name": "documents",
+      "scene": "An attractive arrangement of three open and closed books, a folder, a few unlettered document sheets with red green blue geometric section markers, pencils. No humans needed on this publications and documents page. Same warm hand-drawn charcoal outlined style.",
+      "file": "img/headers/people/documents.webp"
+    },
+    {
+      "name": "media",
+      "scene": "A smiling young South Asian woman interviewer holding a blue microphone talking to a smiling East Asian teenager, a third young person with a small camera. Friendly community news scene, all faces visible, no words.",
+      "file": "img/headers/people/media.webp"
+    },
+    {
+      "name": "contact",
+      "scene": "Two friendly diverse adult support staff at a small table, one with a telephone handset listening, another greeting the viewer with an open hand. Small blue phone and red green unlabelled stationery, visible warm faces.",
+      "file": "img/headers/people/contact.webp"
+    },
+    {
+      "name": "donate",
+      "scene": "A smiling East Asian adult donor handing a small red heart-shaped token to a friendly charity colleague with brown skin, another young volunteer beside them. Warm human connection and support, no money symbols or words.",
+      "file": "img/headers/people/donate.webp"
+    },
+    {
+      "name": "terms",
+      "scene": "A neat open folder, several unlettered policy sheets with simple coloured checkmarks and a red blue green pencil, no humans needed for this terms and conditions document page. Hand-drawn charcoal outlines, white paper, simple warm illustration.",
+      "file": "img/headers/people/terms.webp"
+    },
+    {
+      "name": "privacy",
+      "scene": "A tidy closed white document folder secured with a blue padlock, a red shield motif and green checkmark, a few neatly stacked papers. No humans needed for this privacy policy page. Friendly hand-drawn charcoal outlines, no words.",
+      "file": "img/headers/people/privacy.webp"
+    },
+    {
+      "name": "parents",
+      "scene": "Two smiling parents, one East Asian and one South Asian wearing a white hijab, sitting with their two children at a table doing a cooperative art activity with red green blue shapes. Warm expressions, natural interaction, visible faces.",
+      "file": "img/headers/people/parents.webp"
+    },
+    {
+      "name": "resources",
+      "scene": "A friendly adult librarian or community worker helping two diverse teenagers find a suitable book and activity resource at a small table. Open white books with coloured shapes, clear smiling faces.",
+      "file": "img/headers/people/resources.webp"
+    },
+    {
+      "name": "ambassador",
+      "scene": "Three diverse teenage inclusion ambassadors standing together smiling, one wearing a hijab and another using a wheelchair, all participating equally. One holds a small red heart card and another a blue green activity map, no lettering.",
+      "file": "img/headers/people/ambassador.webp"
+    },
+    {
+      "name": "kinball",
+      "scene": "Three diverse young people cooperating around one very large red Kin-Ball, holding and supporting it together from different sides, one East Asian and one South Asian participant, visible smiling faces and natural arms. Ball has no lettering.",
+      "file": "img/headers/people/kinball.webp"
+    },
+    {
+      "name": "sailing",
+      "scene": "Two diverse young people and an adult instructor smiling in a small sailing dinghy with a white triangular sail and blue hull, everyone wearing red or green buoyancy aids, hands on sailing ropes, a few simple blue water ripples. All faces visible.",
+      "file": "img/headers/people/sailing.webp"
+    },
+    {
+      "name": "spark",
+      "scene": "A young South Asian sports coach wearing a white hijab encouraging two diverse teenagers practicing with a red ball and a blue cone. Friendly inclusive sports instructor training scene, white shirts and green accents, smiling visible faces.",
+      "file": "img/headers/people/spark.webp"
+    }
+  ]
+}

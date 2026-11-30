@@ -7,4 +7,4 @@ const HEADER_ILLUSTRATIONS={
  'p12-4':'terms','p12-5':'privacy','parents':'parents','find-resources':'resources',
  'activity-youth':'ambassador','activity-kinball':'kinball','activity-sailing':'sailing','activity-spark':'spark'
 };
-function headerIllustration(id){const name=HEADER_ILLUSTRATIONS[id]||'resources';return `<div class="header-illustration" aria-hidden="true"><img src="img/headers/${name}.svg?v=20261130-line-2" width="400" height="330" alt="" decoding="async"></div>`;}
+function headerIllustration(id){const name=HEADER_ILLUSTRATIONS[id]||'resources';return `<div class="header-illustration" aria-hidden="true"><img src="img/headers/people/${name}.webp?v=20261130-people-1" width="400" height="330" alt="" decoding="async"></div>`;}

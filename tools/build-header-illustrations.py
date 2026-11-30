@@ -1,4 +1,8 @@
-"""Build white line-drawn figures and brand-colour puzzle illustrations."""
+"""Legacy SVG artwork generator; superseded by the people WebP illustrations.
+
+The current website uses img/headers/people and header-art-prompts.json.
+Running this only recreates the unused previous SVG files.
+"""
 from pathlib import Path
 R='#E4002B';B='#00508C';G='#3FA535';D='#30302E';C='#FFF9ED';L='#DCEBF7';P='#FFE6EB';M='#E3F4DE'
 def path(d,fill='none',stroke=D,w=5):
