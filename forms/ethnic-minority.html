@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>少數族裔青年及家人活動申請表｜親切 TREATS</title>
+<style>
+/* Treats Prototype Forms — matches site design */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Helvetica,Arial,'Microsoft JhengHei','PingFang TC',sans-serif;color:#333;background:#fff;line-height:1.7;font-size:16px}
+a{color:#c8102e;text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Header */
+.tf-header{background:#fff;border-bottom:1px solid #ddd;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tf-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.tf-logo img{height:40px;width:auto}
+.tf-logo-text{font-size:20px;font-weight:700;color:#222}
+.tf-nav{display:flex;gap:18px;flex-wrap:wrap}
+.tf-nav a{color:#444;font-size:14px;font-weight:700;text-decoration:none}
+.tf-nav a:hover{color:#c8102e}
+@media(max-width:768px){.tf-nav{display:none}}
+
+/* Page hero */
+.tf-hero{background:#c8102e;color:#fff;padding:48px 20px 40px;text-align:center}
+.tf-hero h1{font-size:30px;line-height:1.3;margin-bottom:8px}
+.tf-hero p{font-size:16px;opacity:.9}
+.tf-breadcrumb{font-size:14px;color:#fff;opacity:.8;margin-bottom:12px}
+.tf-breadcrumb a{color:#fff;text-decoration:underline}
+
+/* Form container */
+.tf-form-wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+.tf-section{margin-bottom:36px}
+.tf-section-title{font-size:22px;font-weight:700;color:#222;border-left:4px solid #c8102e;padding-left:14px;margin-bottom:20px}
+.tf-section-desc{font-size:14px;color:#666;margin-bottom:16px;margin-top:-12px;padding-left:18px}
+
+/* Fields */
+.tf-field{margin-bottom:20px}
+.tf-label{display:block;font-size:15px;font-weight:700;color:#333;margin-bottom:6px}
+.tf-label .req{color:#c8102e}
+.tf-help{font-size:13px;color:#888;margin-top:4px}
+.tf-input,.tf-select,.tf-textarea{width:100%;padding:10px 14px;border:1px solid #ccc;border-radius:6px;font-size:15px;font-family:inherit;background:#fff;color:#333;transition:border-color .2s}
+.tf-input:focus,.tf-select:focus,.tf-textarea:focus{border-color:#c8102e;outline:none;box-shadow:0 0 0 3px rgba(200,16,46,.12)}
+.tf-textarea{min-height:90px;resize:vertical}
+.tf-input[type=date]{max-width:240px}
+
+/* Radio / Checkbox */
+.tf-choice{display:flex;flex-direction:column;gap:8px}
+.tf-choice-inline{display:flex;flex-wrap:wrap;gap:16px}
+.tf-option{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:15px}
+.tf-option input[type=radio],.tf-option input[type=checkbox]{width:18px;height:18px;accent-color:#c8102e;cursor:pointer}
+
+/* Conditional reveal */
+.tf-conditional{display:none;margin-top:8px;padding:14px 16px;background:#f8f8f6;border-radius:6px;border-left:3px solid #c8102e}
+.tf-conditional.show{display:block}
+
+/* Note box */
+.tf-note{background:#fff8e1;border-left:6px solid #f5b400;padding:14px 18px;border-radius:0 6px 6px 0;margin:20px 0;font-size:15px;color:#333}
+
+/* Buttons */
+.tf-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:32px;padding-top:20px;border-top:1px solid #eee}
+.tf-btn{display:inline-block;background:#c8102e;color:#fff!important;padding:12px 28px;border-radius:6px;border:none;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;transition:background .2s;font-family:inherit}
+.tf-btn:hover{background:#9d0c24;text-decoration:none}
+.tf-btn-secondary{background:#fff;color:#c8102e!important;border:2px solid #c8102e}
+.tf-btn-secondary:hover{background:#c8102e;color:#fff!important}
+
+/* File upload */
+.tf-file{border:2px dashed #ccc;border-radius:8px;padding:20px;text-align:center;color:#888;font-size:14px;cursor:pointer;transition:border-color .2s}
+.tf-file:hover{border-color:#c8102e}
+.tf-file input{display:none}
+
+/* Declaration */
+.tf-decl{background:#f8f8f6;border-radius:8px;padding:18px 20px;font-size:14px;color:#555;line-height:1.8;margin:20px 0}
+
+/* Success screen */
+.tf-success{display:none;text-align:center;padding:60px 20px}
+.tf-success.show{display:block}
+.tf-success-icon{font-size:64px;margin-bottom:16px}
+.tf-success h2{font-size:26px;color:#222;margin-bottom:12px}
+.tf-success p{font-size:16px;color:#555;margin-bottom:24px}
+
+/* Footer */
+.tf-footer{background:#222;color:#aaa;padding:24px 20px;text-align:center;font-size:13px}
+.tf-footer a{color:#fff}
+.tf-footer .tf-footer-contact{margin-bottom:8px}
+
+/* Index cards */
+.tf-index-wrap{max-width:1000px;margin:0 auto;padding:40px 20px 80px}
+.tf-cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.tf-card{display:block;border:2px solid #ddd;border-radius:10px;padding:24px;color:#222;text-decoration:none;transition:border-color .2s,transform .15s}
+.tf-card:hover{border-color:#c8102e;transform:translateY(-2px);text-decoration:none}
+.tf-card-icon{font-size:36px;margin-bottom:10px}
+.tf-card h3{font-size:20px;margin-bottom:8px;color:#222}
+.tf-card p{font-size:15px;color:#555}
+.tf-card .tf-card-link{margin-top:14px;font-weight:700;color:#c8102e;font-size:15px}
+.tf-card:hover .tf-card-link{text-decoration:underline}
+
+/* Back link */
+.tf-back{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:#c8102e;margin-bottom:20px}
+.tf-back:hover{text-decoration:underline}
+
+</style>
+</head>
+<body>
+<header class="tf-header">
+  <a href="https://ray24200867.github.io/Treat-change/" class="tf-logo">
+    <span class="tf-logo-text">親切 TREATS</span>
+  </a>
+</header>
+
+<div class="tf-hero">
+  <div class="tf-breadcrumb"><a href="https://ray24200867.github.io/Treat-change/">首頁</a> › <a href="../index.html#activity-spark">EM SPARK 活動</a> › 少數族裔青年及家人活動申請表</div>
+  <h1>少數族裔青年及家人活動申請表</h1>
+  <p>TREATS Ethnic Minority Programme Application</p>
+</div>
+
+<div class="tf-form-wrap">
+  <div class="tf-note">
+    <strong>示範表格：</strong>此表格只供填寫及預覽，資料不會傳送至親切，亦不會完成正式報名。如欲正式申請，請致電 2889 1332 或電郵 treats@treats.org.hk 查詢。<br><strong>填表須知：</strong>歡迎少數族裔青年及家人申請。如有查詢，請致電 2889 1332。
+  </div>
+
+  <div id="tfFormBody">
+    <div class="tf-section">
+  <h2 class="tf-section-title">申請人資料</h2>
+  
+  <div class="tf-field">
+  <label class="tf-label" for="name">姓名 Name <span class="req">*</span></label>
+  <input type="text" class="tf-input" id="name" name="name" required>
+  
+</div><div class="tf-field">
+  <label class="tf-label">性別 Gender <span class="req">*</span></label>
+  <div class="tf-choice-inline"><label class="tf-option"><input type="radio" name="gender" value="男" required>男</label>
+<label class="tf-option"><input type="radio" name="gender" value="女">女</label>
+<label class="tf-option"><input type="radio" name="gender" value="非二元">非二元</label>
+<label class="tf-option"><input type="radio" name="gender" value="不便透露">不便透露</label>
+</div>
+</div><div class="tf-field">
+  <label class="tf-label" for="dob">出生日期 Date of Birth <span class="req">*</span></label>
+  <input type="date" class="tf-input" id="dob" name="dob" required>
+</div><div class="tf-field">
+  <label class="tf-label" for="age">年齡 Age <span class="req">*</span></label>
+  <input type="number" class="tf-input" id="age" name="age" required>
+</div><div class="tf-field">
+  <label class="tf-label" for="ethnicity">族裔 Ethnicity <span class="req">*</span></label>
+  <select class="tf-select" id="ethnicity" name="ethnicity" required>
+    <option value="">請選擇</option>
+    <option value="巴基斯坦">巴基斯坦</option><option value="印度">印度</option><option value="尼泊爾">尼泊爾</option><option value="菲律賓">菲律賓</option><option value="印尼">印尼</option><option value="孟加拉">孟加拉</option><option value="斯里蘭卡">斯里蘭卡</option><option value="其他">其他</option>
+  </select>
+</div><div class="tf-field">
+  <label class="tf-label">常用語言 Languages spoken <span class="req">*</span></label>
+  <div class="tf-choice"><label class="tf-option"><input type="checkbox" name="languages" value="廣東話">廣東話</label>
+<label class="tf-option"><input type="checkbox" name="languages" value="普通話">普通話</label>
+<label class="tf-option"><input type="checkbox" name="languages" value="英語">英語</label>
+<label class="tf-option"><input type="checkbox" name="languages" value="烏爾都語">烏爾都語</label>
+<label class="tf-option"><input type="checkbox" name="languages" value="印地語">印地語</label>
+<label class="tf-option"><input type="checkbox" name="languages" value="尼泊爾語">尼泊爾語</label>
+<label class="tf-option"><input type="checkbox" name="languages" value="他加祿語">他加祿語</label>
+<label class="tf-option"><input type="checkbox" name="languages" value="印尼語">印尼語</label>
+<label class="tf-option"><input type="checkbox" name="languages" value="其他">其他</label>
+</div>
+</div><div class="tf-field">
+  <label class="tf-label" for="phone">聯絡電話 Contact Phone <span class="req">*</span></label>
+  <input type="tel" class="tf-input" id="phone" name="phone" required>
+</div><div class="tf-field">
+  <label class="tf-label" for="email">電郵 Email <span class="req">*</span></label>
+  <input type="email" class="tf-input" id="email" name="email" required>
+</div><div class="tf-field">
+  <label class="tf-label" for="whatsapp">WhatsApp號碼（如適用）WhatsApp <span class="req">*</span></label>
+  <input type="text" class="tf-input" id="whatsapp" name="whatsapp" required>
+  
+</div><div class="tf-field">
+  <label class="tf-label" for="district">居住區域 District <span class="req">*</span></label>
+  <select class="tf-select" id="district" name="district" required>
+    <option value="">請選擇</option>
+    <option value="香港島">香港島</option><option value="九龍">九龍</option><option value="新界">新界</option><option value="離島">離島</option>
+  </select>
+</div>
+</div><div class="tf-section">
+  <h2 class="tf-section-title">家庭／教育背景</h2>
+  
+  <div class="tf-field">
+  <label class="tf-label">身份 Identity <span class="req">*</span></label>
+  <div class="tf-choice-inline"><label class="tf-option"><input type="radio" name="identity" value="青年（15-24歲）" required>青年（15-24歲）</label>
+<label class="tf-option"><input type="radio" name="identity" value="家長／監護人">家長／監護人</label>
+<label class="tf-option"><input type="radio" name="identity" value="家庭共同申請">家庭共同申請</label>
+</div>
+</div><div class="tf-conditional" data-trigger="identity" data-value="家長／監護人">
+  <div class="tf-field">
+  <label class="tf-label" for="children_info">如為家長，請提供子女資料 If parent, children's info </label>
+  <textarea class="tf-textarea" id="children_info" name="children_info"></textarea>
+  
+</div>
+</div><div class="tf-field">
+  <label class="tf-label">最高學歷 Highest education <span class="req">*</span></label>
+  <div class="tf-choice-inline"><label class="tf-option"><input type="radio" name="education" value="小學" required>小學</label>
+<label class="tf-option"><input type="radio" name="education" value="中學">中學</label>
+<label class="tf-option"><input type="radio" name="education" value="中學以上／專上">中學以上／專上</label>
+<label class="tf-option"><input type="radio" name="education" value="其他">其他</label>
+</div>
+</div><div class="tf-field">
+  <label class="tf-label">就業狀況 Employment status <span class="req">*</span></label>
+  <div class="tf-choice-inline"><label class="tf-option"><input type="radio" name="employment" value="全職" required>全職</label>
+<label class="tf-option"><input type="radio" name="employment" value="兼職">兼職</label>
+<label class="tf-option"><input type="radio" name="employment" value="學生">學生</label>
+<label class="tf-option"><input type="radio" name="employment" value="待業">待業</label>
+<label class="tf-option"><input type="radio" name="employment" value="其他">其他</label>
+</div>
+</div>
+</div><div class="tf-section">
+  <h2 class="tf-section-title">申請計劃</h2>
+  
+  <div class="tf-field">
+  <label class="tf-label">想申請的計劃 Programme <span class="req">*</span></label>
+  <div class="tf-choice"><label class="tf-option"><input type="radio" name="programme" value="動起來！少數族裔青年運動導師培訓計劃" required>動起來！少數族裔青年運動導師培訓計劃</label>
+<label class="tf-option"><input type="radio" name="programme" value="青少年職場共融體驗計劃（少數族裔）">青少年職場共融體驗計劃（少數族裔）</label>
+<label class="tf-option"><input type="radio" name="programme" value="兩者都有興趣">兩者都有興趣</label>
+</div>
+</div><div class="tf-field">
+  <label class="tf-label" for="why">為何想參加？Why join? <span class="req">*</span></label>
+  <textarea class="tf-textarea" id="why" name="why" required></textarea>
+  
+</div><div class="tf-field">
+  <label class="tf-label" for="skills">相關興趣或技能 Related interests/skills </label>
+  <textarea class="tf-textarea" id="skills" name="skills"></textarea>
+  
+</div><div class="tf-field">
+  <label class="tf-label">可參與的時間 Availability <span class="req">*</span></label>
+  <div class="tf-choice"><label class="tf-option"><input type="checkbox" name="availability" value="星期六">星期六</label>
+<label class="tf-option"><input type="checkbox" name="availability" value="星期日">星期日</label>
+<label class="tf-option"><input type="checkbox" name="availability" value="平日晚上">平日晚上</label>
+<label class="tf-option"><input type="checkbox" name="availability" value="學校假期">學校假期</label>
+<label class="tf-option"><input type="checkbox" name="availability" value="其他">其他</label>
+</div>
+</div><div class="tf-field">
+  <label class="tf-label">是否需要翻譯或語言支援？ <span class="req">*</span></label>
+  <div class="tf-choice-inline"><label class="tf-option"><input type="radio" name="translation" value="是" required>是</label>
+<label class="tf-option"><input type="radio" name="translation" value="否">否</label>
+</div>
+</div><div class="tf-field">
+  <label class="tf-label" for="referrer">推薦人／轉介機構（如有）Referrer/organization <span class="req">*</span></label>
+  <input type="text" class="tf-input" id="referrer" name="referrer" required>
+  
+</div>
+</div>
+    
+    
+    <div class="tf-actions">
+      <a href="../index.html#activity-spark" class="tf-btn tf-btn-secondary">取消</a>
+      <button type="submit" class="tf-btn" id="tfSubmit">預覽填寫結果</button>
+    </div>
+  </div>
+
+  <div class="tf-success" id="tfSuccess">
+  <div class="tf-success-icon">&#10004;</div>
+  <h2>示範填寫完成</h2>
+  <p>您已完成示範表格。資料未有傳送至親切，亦未完成正式報名。<br>如對活動有任何查詢，可致電 2889 1332 與我們聯絡。</p>
+  <a href="../index.html#activity-spark" class="tf-btn">返回所有EM SPARK 活動</a>
+</div>
+</div>
+
+<script>
+document.getElementById('tfSubmit').addEventListener('click', function(e){
+  e.preventDefault();
+  var form = document.querySelector('.tf-form-wrap');
+  var requiredFields = form.querySelectorAll('[required]');
+  var valid = true;
+  requiredFields.forEach(function(f){
+    if(!f.value || (f.type==='radio' && !form.querySelector('[name="'+f.name+'"]:checked'))){
+      valid = false;
+    }
+  });
+  // check radio groups
+  var radioGroups = {};
+  form.querySelectorAll('input[type=radio][required]').forEach(function(r){
+    radioGroups[r.name] = true;
+  });
+  for(var g in radioGroups){
+    if(!form.querySelector('[name="'+g+'"]:checked')) valid = false;
+  }
+  if(valid){
+    document.getElementById('tfFormBody').style.display = 'none';
+    document.getElementById('tfSuccess').classList.add('show');
+    window.scrollTo(0,0);
+  } else {
+    alert('請填寫所有必填項目（標有 * 的欄位）。');
+  }
+});
+
+// Conditional reveal logic
+document.querySelectorAll('input[type=radio]').forEach(function(r){
+  r.addEventListener('change', function(){
+    var name = this.name;
+    var val = this.value;
+    document.querySelectorAll('.tf-conditional[data-trigger="'+name+'"]').forEach(function(c){
+      if(c.dataset.value === val){ c.classList.add('show'); }
+      else{ c.classList.remove('show'); }
+    });
+  });
+});
+</script>
+
+<footer class="tf-footer">
+  <div class="tf-footer-contact">
+    親切 TREATS｜香港註冊慈善機構（91/5839）｜電話 2889 1332｜傳真 2898 3385
+  </div>
+  <div>
+    <a href="https://ray24200867.github.io/Treat-change/">返回首頁</a>　|　<a href="../index.html#activity-spark">所有EM SPARK 活動</a>
+  </div>
+</footer>
+</body>
+</html>
