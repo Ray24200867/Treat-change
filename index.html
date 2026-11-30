@@ -305,6 +305,7 @@ footer .member{background:rgba(255,255,255,.14);border-radius:26px;padding:18px 
 </style>
 <link rel="stylesheet" href="chatbot.css?v=20261109-1">
 <link rel="stylesheet" href="mobile.css?v=20261109-1">
+<link rel="stylesheet" href="accessibility.css?v=20261130-access-1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -319,7 +320,7 @@ footer .member{background:rgba(255,255,255,.14);border-radius:26px;padding:18px 
 </svg>
 <div class="paper" id="paper">
   <header class="top" id="top"></header>
-  <main id="app"></main>
+  <main id="app" tabindex="-1"></main>
   <footer class="foot" id="foot"></footer>
 </div>
 <button class="totop" id="totop" aria-label="top">↑</button>
@@ -458,18 +459,21 @@ const SOCIAL_ACCOUNTS=[
 ];
 const socialIcons=()=>SOCIAL_ACCOUNTS.map(s=>`<a href="${s.url}" target="_blank" rel="noopener" aria-label="TREATS ${s.name}" title="${s.name}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${s.icon}</svg></a>`).join('');
 function renderHeader(cur){
+ if(SiteAccess.simple())return SiteAccess.header(cur);
  const h=$('#top');
- h.innerHTML=`<div class="wrap"><div class="bar">
+ h.innerHTML=SiteAccess.toolbar()+`<div class="wrap"><div class="bar">
   <div class="logo">${logoMark}<span>親切<small>TREATS</small></span></div>
   <nav class="main"><div class="nav-item"><a href="#home" class="${cur==="home"?"on":""}">${t("首頁","Home")}</a></div>${NAV.map(n=>`<div class="nav-item"><a href="#${n.kids[0]}" class="${(n.kids.includes(cur)||(n.kids.includes('p6-sch')&&['p6-1','p6-1b'].includes(cur)))?'on':''}">${t(n.zh,n.en)}</a>${n.kids.length>1?`<div class="drop">${n.kids.map(k=>`<a href="#${k}">${pt(k)}</a>`).join('')}</div>`:''}</div>`).join('')}</nav>
   <div class="tools"><div class="lang"><button data-l="zh" class="${LANG==='zh'?'on':''}">中文</button><button data-l="en" class="${LANG==='en'?'on':''}">English</button></div>
    <div class="header-socials">${socialIcons()}</div><button class="burger" id="burger" aria-label="menu" aria-expanded="false" aria-controls="mobile"><i></i><i></i><i></i></button></div>
  </div></div>
  <div class="mobile" id="mobile"><div class="mg"><a href="#home">${t("首頁","Home")}</a>${NAV.map(n=>`<a href="#${n.kids[0]}">${t(n.zh,n.en)}</a>${n.kids.length>1?`<div>${n.kids.map(k=>`<a href="#${k}">${pt(k)}</a>`).join('')}</div>`:''}`).join('')}<a href="#p10">♥ ${t('捐款支持','Donate')}</a></div></div>`;
- $$('.lang button',h).forEach(b=>b.onclick=()=>{LANG=b.dataset.l;localStorage.setItem('lang',LANG);route(true)});
+ $$('.lang button',h).forEach(b=>b.onclick=()=>SiteAccess.setLanguage(b.dataset.l));
+ SiteAccess.bindControls();
  $('#burger').onclick=e=>{const open=e.currentTarget.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(open));$('#mobile').classList.toggle('open',open)};
 }
 function renderFooter(){
+ if(SiteAccess.simple())return SiteAccess.footer();
  $('#foot').innerHTML=`<svg class="fw" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 46 V20 Q50 -6 100 20 T200 20 T300 20 T400 20 T500 20 T600 20 T700 20 T800 20 T900 20 T1000 20 T1100 20 T1200 20 V46Z" fill="#00508C"/></svg>
 
  <div class="wrap"><div class="fgrid" style="padding-top:70px">
@@ -595,7 +599,7 @@ function renderEN(){
  <section class="sec"><div class="wrap"><span class="h2 rv">What is <em>inclusion</em>?</span><i class="squig"></i><p class="lead">We believe every child, regardless of ability and background, has the right to participate in society and enjoy interacting with others.</p>
  <div class="grid g4" style="margin-top:30px">${items.map((x,i)=>`<a class="fcard rv" href="#${x[2]}" style="transition-delay:${i*80}ms"><h3>${x[0]}</h3><p>${x[1]}</p></a>`).join('')}</div></div></section>`;
 }
-function setLang(l){LANG=l;localStorage.setItem('lang',l);route(true)}
+function setLang(l){SiteAccess.setLanguage(l)}
 
 /* ============ router & behaviours ============ */
 let CUR=null;
@@ -607,7 +611,7 @@ let registrationOrigin=null;
 let registrationRestore=null;
 document.addEventListener('click',event=>{
  const link=event.target.closest('a');
- if(!link||link.closest('#treats-guide')||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ if(!link||link.dataset.directForm||link.closest('#treats-guide')||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
  const label=link.querySelector('.more')?.textContent||link.textContent;
  if(!/報名|Register|Apply|查詢參加方法|Ask how to take part/i.test(label)&&!link.dataset.enquiry)return;
  if(link.dataset.enquiry){enquiryContext={zh:link.dataset.enquiry,en:link.dataset.enquiryEn||link.dataset.enquiry,from:link.dataset.origin||CUR||'home'};contactDraft=null;}
@@ -622,7 +626,7 @@ try{registrationOrigin=JSON.parse(sessionStorage.getItem('activityRegistrationOr
 function route(force){
  const oldContact=document.getElementById('cf');
  if(oldContact&&CUR==='p9')contactDraft=Object.fromEntries(['n','e','p','m'].map(k=>[k,oldContact.elements[k].value]));
- document.documentElement.lang=LANG==='en'?'en':'zh-Hant';
+ SiteAccess.applyAttributes();
  document.body.classList.toggle("en",LANG==="en");
  let id=location.hash.slice(1)||'home'; if(id==='p11'){id='en'} if(id==='p1'||id==='p0')id='home';
  if(id==='p2'||id==='p3'||id==='p4'||id==='p5'||id==='p6')id=id+'-1';
@@ -631,7 +635,8 @@ function route(force){
   CUR=id;
   document.title=(PAGES[id]?pt(id):t('為每位兒童建立一個共融社會','Creating an inclusive society for all children'))+' | TREATS';
   let html='',navId=id;
-  if(id==='home')html=renderHome();
+  if(SiteAccess.simple())html=SiteAccess.render(id);
+  else if(id==='home')html=renderHome();
   else if(id==='en'||(id==='home'&&LANG==='en'&&false))html=renderEN();
   else if(id.startsWith('a-'))html=renderArticle(id),navId='p3-2';
   else if(id==='activity-registration'&&registrationOrigin?.url){
@@ -641,7 +646,7 @@ function route(force){
  else if(PAGES[id])html=renderPage(id);
   else {html=renderHome();id='home'}
   const showActivityReturn=(registrationOrigin&&registrationOrigin.target===id)||id==='p9';
-  const returnControl=showActivityReturn?`<div class="wrap registration-return" style="padding-top:20px;padding-bottom:12px"><button class="btn ghost small" id="return-activity">← ${t('返回活動','Back to activity')}</button><span style="margin-left:12px;font-size:14px;color:var(--grey)">${esc(registrationOrigin?.title||'')}</span></div>`:'';
+  const returnControl=showActivityReturn&&!SiteAccess.simple()?`<div class="wrap registration-return" style="padding-top:20px;padding-bottom:12px"><button class="btn ghost small" id="return-activity">← ${t('返回活動','Back to activity')}</button><span style="margin-left:12px;font-size:14px;color:var(--grey)">${esc(registrationOrigin?.title||'')}</span></div>`:'';
   app.innerHTML=`<div class="page">${returnControl}${html}</div>`;
   const returnButton=document.getElementById('return-activity');
   if(returnButton)returnButton.onclick=()=>{if(registrationOrigin){registrationRestore={...registrationOrigin};location.hash=registrationOrigin.page;}else{location.hash='p3-1';}};
@@ -652,7 +657,7 @@ function route(force){
   window.dispatchEvent(new Event('treats:page'));
  };
  const old=$('.page',app);
- if(old&&!force){old.classList.add('out');setTimeout(go,200)}else go();
+ if(old&&!force&&!SiteAccess.simple()){old.classList.add('out');setTimeout(go,200)}else go();
 }
 function bind(){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
@@ -712,6 +717,8 @@ const KINDS_READY=1;addEventListener("DOMContentLoaded",()=>route(true));
 <script src="reviews.js?v=5"></script>
 <script src="data.js?v=20261130-1"></script>
 <script src="visitor-guide.js?v=20261130-2"></script>
+<script src="accessibility-messages.js?v=20261130-access-1"></script>
+<script src="accessibility.js?v=20261130-access-1"></script>
 <script src="chatbot.js?v=20261130-1"></script>
 </body>
 </html>
