@@ -55,6 +55,21 @@ eventInfo.forEach(([id,title,audience,service],i)=>{
 });
 // Show the individual/group distinction before the long service description.
 PAGES['p4-1'].blocks.unshift({id:'education-participation',h:'家長與學校：參加方法',k:'visitor',render:()=>`${note()}<div class="visitor-actions">${link(pair('我是家長／個人','I am a parent / individual'),'parents')}${link(pair('按需要尋找資源','Find resources by need'),'find-resources')}</div>`});
+// The historical EM SPARK short link now returns “file does not exist”.
+// Use labelled enquiries until TREATS supplies a working application form.
+const volunteerTitle=pair('親切義工簡介會及訓練申請','TREATS volunteer briefing and training application');
+const actualEnquiry=(title)=>`<a class="btn small blue" href="mailto:treats@treats.org.hk?subject=${encodeURIComponent(copy(...title))}">${copy('自行發送電郵查詢','Send an enquiry by email')} ↗</a><a class="btn small blue" href="tel:+85228891332">${copy('致電','Call')} 2889 1332</a>`;
+const volunteerBlock=PAGES['p5-2'].blocks.find(b=>b.id==='p5-2-3');
+volunteerBlock.k='visitor';delete volunteerBlock.go;
+volunteerBlock.render=()=>`<p>${copy('親切定期舉辦義工簡介會及相關訓練。你可以先查詢申請方法、簡介會日期及訓練安排。','TREATS holds volunteer briefings and training. Ask about the application process, briefing dates and training arrangements.')}</p><p class="visitor-note">${copy('本站未有已核實可用的義工申請表。以下電郵及電話供正式查詢；示範表格只供預覽，不會寄出或完成申請。','This site does not have a verified working volunteer application form. Use email or phone for an actual enquiry. The demo form is a preview only and does not send an enquiry or complete an application.')}</p><div class="visitor-actions">${actualEnquiry(volunteerTitle)}${enquiry(volunteerTitle,'p5-2')}</div>`;
+const spark={id:'spark-enquiry',h:'查詢參加方法',k:'visitor'};
+const workplaceIndex=PAGES['p4-3'].blocks.findIndex(b=>b.id==='p4-3-2-2');
+PAGES['p4-3'].blocks.splice(workplaceIndex,0,spark);
+const stories=[];
+const sparkTitle=eventInfo[3][1];
+spark.k='visitor';spark.render=()=>`<p class="visitor-note">${copy('原有報名表連結已失效，暫未有確認的新表格。請先以電郵或電話向親切確認是否接受申請，以及個人或團體參加方法。','The previous application link no longer works, and a replacement has not been confirmed. Email or call TREATS to check whether applications are open and how individuals or groups can take part.')}</p><div class="visitor-actions">${actualEnquiry(sparkTitle)}${enquiry(sparkTitle,'p4-3')}</div><div class="visitor-actions">${stories.map(([label,url])=>`<a class="btn small blue" href="${safe(url)}" target="_blank" rel="noopener">${LANG==='en'?trs(label):label} ↗</a>`).join('')}</div>`;
+// This shared external form is explicitly for schools and groups.
+for(const page of Object.values(PAGES))for(const b of page.blocks||[])if(b.go&&b.go[1]==='https://docs.google.com/forms/d/e/1FAIpQLScrcIjN1xvqOmGoZxCnN6Ft3QzyNxeWzY8ck0rBS-TwWXPamQ/viewform')b.go[0]='學校及團體網上報名';
 Object.assign(EN,{
  '先了解孩子可以怎樣參加，再選活動或親子資源':'Find out how your child can take part, then explore activities or family resources',
  '家長與個人參加指南':'Guide for parents and individuals','查看活動及參加資料':'Explore activities and participation details','居家親子資源':'Activities to try at home',
