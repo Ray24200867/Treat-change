@@ -58,20 +58,24 @@ const SiteAccess=(()=>{
   language=value;LANG=value==='zh'?'zh':'en';
   localStorage.setItem('visitorLanguage',language);localStorage.setItem('lang',LANG);
   route(true);
-  document.getElementById('site-language')?.focus();
+  document.getElementById('language-trigger')?.focus();
+ }
+ function languagePicker(){
+  const chip=language==='zh'||language==='en'?`<span class="language-chip ${language==='zh'?'selected':''}">中文</span><span class="language-chip ${language==='en'?'selected':''}">English</span>`:`<span class="language-chip selected" lang="${language}">${names[language]}</span><span class="language-chip">${text('language')}</span>`;
+  return `<details class="language-picker"><summary id="language-trigger" aria-label="${text('language')}: ${names[language]}">${chip}<span aria-hidden="true" class="language-chevron">⌄</span></summary><div class="language-options" role="group" aria-label="${text('language')}">${codes.map(code=>`<button type="button" data-language="${code}" lang="${code==='zh'?'zh-Hant':code}" dir="${code==='ur'?'rtl':'ltr'}" aria-pressed="${code===language}">${names[code]}${code===language?'<span aria-hidden="true">✓</span>':''}</button>`).join('')}</div></details>`;
  }
  function toolbar(){
-  return `<div class="access-toolbar"><a class="access-skip" href="#app">${text('skip')}</a><div class="access-controls"><label for="site-language">${text('language')}</label><select id="site-language" aria-label="${text('language')}">${codes.map(code=>`<option value="${code}" lang="${code==='zh'?'zh-Hant':code}" dir="${code==='ur'?'rtl':'ltr'}" ${code===language?'selected':''}>${names[code]}</option>`).join('')}</select><button type="button" id="easy-read-toggle" aria-pressed="${easy}">${text('easy')}</button><button type="button" id="large-text-toggle" aria-pressed="${large}">${text(large?'normal':'large')}</button></div></div>`;
+  return `<div class="access-toolbar"><a class="access-skip" href="#app">${text('skip')}</a><div class="access-controls"><button type="button" id="easy-read-toggle" aria-pressed="${easy}">${text('easy')}</button><button type="button" id="large-text-toggle" aria-pressed="${large}">${text(large?'normal':'large')}</button></div></div>`;
  }
  function bindControls(){
   document.querySelector('.access-skip').onclick=e=>{e.preventDefault();const main=document.getElementById('app');main.focus();main.scrollIntoView({block:'start',behavior:'instant'})};
-  document.getElementById('site-language').onchange=e=>setLanguage(e.target.value);
+  document.querySelectorAll('[data-language]').forEach(b=>b.onclick=()=>setLanguage(b.dataset.language));
   document.getElementById('easy-read-toggle').onclick=()=>{easy=!easy;localStorage.setItem('easyRead',String(easy));route(true)};
   document.getElementById('large-text-toggle').onclick=()=>{large=!large;localStorage.setItem('largeText',String(large));applyAttributes();document.getElementById('large-text-toggle').textContent=text(large?'normal':'large');document.getElementById('large-text-toggle').setAttribute('aria-pressed',String(large))};
  }
  const navItems=[['home','home'],['parents','parents'],['activities','p3-1'],['youth','p4-3'],['volunteer','p5-2'],['resources','find-resources'],['contact','p9']];
  function header(current){
-  document.getElementById('top').innerHTML=toolbar()+`<div class="access-brand wrap"><a href="#home"><img src="img/Treats-40-logo_web-04.png" alt="TREATS" width="44" height="44"><strong>TREATS</strong></a><span>${text(easy?'easy':'summary')}</span></div><nav class="access-nav wrap" aria-label="${text('menu')}">${navItems.map(([label,id])=>`<a href="#${id}" ${id===current?'aria-current="page"':''}>${text(label)}</a>`).join('')}</nav>`;
+  document.getElementById('top').innerHTML=toolbar()+`<div class="access-brand wrap"><a href="#home"><img src="img/Treats-40-logo_web-04.png" alt="TREATS" width="44" height="44"><strong>TREATS</strong></a><span>${text(easy?'easy':'summary')}</span>${languagePicker()}</div><nav class="access-nav wrap" aria-label="${text('menu')}">${navItems.map(([label,id])=>`<a href="#${id}" ${id===current?'aria-current="page"':''}>${text(label)}</a>`).join('')}</nav>`;
   bindControls();
  }
  function footer(){
@@ -92,11 +96,13 @@ const SiteAccess=(()=>{
   }
   return `<div class="access-page wrap"><p class="access-kicker">TREATS · ${text(easy?'easy':'summary')}</p><h1>${text(title)}</h1><p class="access-summary-note">${text('simpleNote')}</p><section aria-label="${text('summary')}">${paragraphs.map(key=>`<p class="access-paragraph">${text(key)}</p>`).join('')}</section>${stepPage?`<section class="access-steps" aria-labelledby="access-step-title"><h2 id="access-step-title">${text('important')}</h2><ol>${['step1','step2','step3'].map(key=>`<li>${text(key).replace(/^[1-3१-३۱-۳][.۔]\s*/,'')}</li>`).join('')}</ol></section>`:''}${links.length?`<section aria-labelledby="access-next-title"><h2 id="access-next-title">${text('next')}</h2><div class="access-actions">${links.map(([label,page])=>button(label,page)).join('')}</div></section>`:''}<section class="access-contact" aria-label="${text('contact')}">${enquiryActions(text(title))}${id==='p10'?`<p>${text('hotline')}: <a href="tel:+85234272024"><bdi>3427 2024</bdi></a></p><a class="access-link" href="https://www.treats.org.hk/" target="_blank" rel="noopener">${text('official')} ↗</a>`:''}<p><bdi>treats@treats.org.hk</bdi></p></section>${original()}</div>`;
  }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const picker=document.querySelector('.language-picker[open]');if(picker){picker.open=false;document.getElementById('language-trigger').focus();}}});
  document.addEventListener('click',e=>{
+  if(!e.target.closest('.language-picker'))document.querySelectorAll('.language-picker[open]').forEach(p=>p.open=false);
   const original=e.target.closest('[data-open-language]');
   if(!original)return;
   easy=false;localStorage.setItem('easyRead','false');setLanguage(original.dataset.openLanguage);
  });
  applyAttributes();
- return {toolbar,bindControls,header,footer,render,simple,applyAttributes,setLanguage};
+ return {toolbar,languagePicker,bindControls,header,footer,render,simple,applyAttributes,setLanguage};
 })();

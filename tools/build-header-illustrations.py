@@ -1,14 +1,23 @@
-"""Build local, text-free SVG illustrations in the TREATS brand palette."""
+"""Build white line-drawn figures and brand-colour puzzle illustrations."""
 from pathlib import Path
-R='#E4002B';B='#00508C';G='#3FA535';D='#173C55';C='#FFF9ED';L='#DCEBF7';P='#FFE6EB';M='#E3F4DE'
-def path(d,fill='none',stroke=D,w=5):return f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
-def circle(x,y,r,c):return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
-def rect(x,y,w,h,c,rx=12):return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{c}"/>'
+R='#E4002B';B='#00508C';G='#3FA535';D='#30302E';C='#FFF9ED';L='#DCEBF7';P='#FFE6EB';M='#E3F4DE'
+def path(d,fill='none',stroke=D,w=5):
+ if stroke=='none':stroke=D;w=2.5
+ return f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+def circle(x,y,r,c):return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke="{D}" stroke-width="2.4"/>'
+def rect(x,y,w,h,c,rx=12):return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{c}" stroke="{D}" stroke-width="2.6"/>'
+def puzzle(c=B):
+ return path('M-25 -77 H-8 C-16 -97 16 -97 8 -77 H27 V-61 C46 -69 46 -39 27 -47 V-29 H8 C17 -10 -17 -10 -8 -29 H-25 V-46 C-44 -38 -44 -70 -25 -62Z',c,D,2.7)
 def person(x,y,c=B,skin='#C78F6A',scale=1,pose=0):
- a=circle(0,-53,18,skin)+path('M-18 -58 Q-17 -82 6 -76 Q24 -72 18 -56 Q5 -66 -18 -58',D,'none')
- a+=path('M-26 -2 Q-28 -34 0 -33 Q28 -34 26 -2 L23 30 L-23 30Z',c,'none')
- a+=path('M-12 30 L-16 58 M12 30 L18 58',stroke=D,w=12)
- a+=path('M-22 -20 L-42 '+('-49' if pose else '12')+' M22 -20 L42 '+('-49' if pose else '10'),stroke=skin,w=11)
+ # White outlined shirts, raised hands and colourful puzzle pieces match the reference.
+ a=path('M-10 -31 V-17 Q0 -8 10 -17 V-31','white',D,2.5)
+ a+=path('M-11 -22 Q-25 -24 -31 -9 L-27 12 L-22 34 Q0 28 22 34 L27 9 L32 -10 Q24 -24 11 -22 L0 -12Z','white',D,2.8)
+ a+=path('M-12 -22 L-6 -3 L0 -12 L7 -3 L12 -22',stroke=D,w=2)
+ a+=path('M0 -7 V28 M-12 34 L-15 59 M13 34 L17 59',stroke=D,w=2.8)
+ a+=path('M-27 -12 Q-45 -5 -42 -26 L-33 -60 M28 -12 Q45 -4 44 -28 L34 -60','white',D,2.8)
+ a+=path('M-40 -36 L-28 -32 M29 -32 L42 -36',stroke=D,w=2)
+ a+=puzzle(c)
+ a+=path('M-36 -58 Q-42 -71 -33 -75 L-24 -79 Q-20 -77 -24 -74 L-31 -69 M-30 -65 L-23 -70 M-29 -61 L-22 -66 M34 -57 Q40 -71 32 -75 L23 -79 Q19 -77 23 -73 L30 -69 M29 -65 L22 -70 M28 -61 L22 -66','white',D,2.3)
  return f'<g transform="translate({x} {y}) scale({scale})">{a}</g>'
 def star(x,y,c=G,s=1):return f'<g transform="translate({x} {y}) scale({s})">'+path('M0 -22 L7 -7 L24 -5 L11 6 L14 23 L0 15 L-14 23 L-11 6 L-24 -5 L-7 -7Z',c,'none')+'</g>'
 def book(x=112,y=115):return rect(x,y,78,102,B,8)+rect(x+78,y,78,102,G,8)+path(f'M{x+78} {y+9} V{y+94}',stroke=C,w=4)+path(f'M{x+15} {y+24} H{x+57} M{x+15} {y+40} H{x+57} M{x+95} {y+24} H{x+137} M{x+95} {y+40} H{x+137}',stroke=C,w=4)
@@ -49,7 +58,7 @@ scenes['kinball']=circle(203,177,83,R)+path('M124 168 Q199 198 270 120 M165 101 
 scenes['sailing']=path('M80 222 H328 L296 266 H116Z',B,'none')+path('M201 53 V222',stroke=D,w=7)+path('M190 63 L190 209 L87 209Z',C,'none')+path('M211 92 L289 209 H211Z',R,'none')+path('M54 282 Q84 260 115 282 T177 282 T239 282 T301 282 T363 282',stroke=G,w=8)
 scenes['spark']=rect(142,123,115,80,R,26)+circle(265,164,32,R)+circle(265,164,15,C)+rect(151,91,38,40,B,5)+path('M163 95 Q85 70 104 155',stroke=G,w=8)+path('M297 96 L316 68 M315 116 L347 106',stroke=B,w=8)+star(97,228,G,1)+circle(299,246,24,B)
 for name,scene in scenes.items():
- backdrop=circle(198,171,135,'#FFFFFF')+circle(68,72,14,P)+rect(320,214,25,25,M,6)+star(321,67,L,.65)
+ backdrop=path('M52 141 Q32 77 111 62 Q182 17 263 64 Q355 64 357 155 Q380 236 309 276 Q230 308 139 279 Q49 277 52 211Z','#FFFFFF','none',1.4)+f'<g transform="translate(330 67) scale(.33)">{puzzle(G)}</g>'
  svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" fill="none">{backdrop}{scene}</svg>\n'
  Path('img/headers',name+'.svg').write_text(svg)
 print(f'Built {len(scenes)} illustrations.')
